@@ -1,0 +1,4 @@
+Configure: cmake -S . -B build-sibo -G "MinGW Makefiles" -DSIBO_GUI=ON
+Compile: cmake --build build-sibo
+Execute: .\build-sibo\SIBO.exe
+Escolha 1 ou 2. Ambos usam Biblioteca e Sistema, com os mesmos dados. No terminal, reservas e resultados de e-mail são atualizados a cada retorno ao menu.

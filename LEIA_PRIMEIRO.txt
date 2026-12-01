@@ -1,0 +1,9 @@
+SIBO - Design branco e marrom + reservas
+Extraia em uma pasta nova. Abra a pasta que contem CMakeLists.txt no VS Code.
+Execute no PowerShell, um comando por vez:
+cmake -S . -B build-sibo -G "MinGW Makefiles"
+cmake --build build-sibo
+.\build-sibo\SIBO.exe
+Nao execute Biblioteca.exe de versoes anteriores.
+Os dados locais continuam usando o identificador anterior para preservar os cadastros.
+Credenciais Gmail nao estao incluidas; copie as suas credenciais locais se necessario.

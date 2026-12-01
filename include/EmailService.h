@@ -1,22 +1,19 @@
-#ifndef EMAILSERVICE_H
-#define EMAILSERVICE_H
+// SIBO | EmailService.h
+// Ponte entre C++ e o script Python de autenticação e envio Gmail.
+// Organização e comentários para leitura acadêmica.
 
+#pragma once
 #include <string>
+class EmailService
+{
+    std::string erro;
 
-class EmailService {
-private:
-    std::string smtpServer;
-    std::string remetenteEmail;
-    std::string senhaApp;
-
-public:
-    EmailService(std::string server = "smtps://smtp.gmail.com:465", 
-                 std::string email = "seu_email@gmail.com", 
-                 std::string senha = "sua_senha_de_app");
-
-    bool enviarEmail(const std::string& destinatario, 
-                     const std::string& assunto, 
-                     const std::string& mensagem);
+    // Interface pública: operações acessíveis aos demais componentes.
+  public:
+    static bool conectarGoogle(std::string &erro);
+    static bool configurado();
+    static std::string emailConfigurado();
+    bool enviarEmail(const std::string &destinatario, const std::string &assunto,
+                     const std::string &mensagem);
+    std::string getErro() const;
 };
-
-#endif

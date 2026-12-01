@@ -1,3 +1,7 @@
+// SIBO | ItemAcervo.h
+// Classe base abstrata: estado comum dos itens e operações virtuais.
+// Organização e comentários para leitura acadêmica.
+
 #ifndef ITEMACERVO_H
 #define ITEMACERVO_H
 
@@ -6,17 +10,20 @@
 #include <ctime>
 #include "Usuario.h"
 
-class ItemAcervo {
-private:
+class ItemAcervo
+{
+    // Estado interno: acesso controlado pela classe.
+  private:
     int codigo;
     std::string titulo;
     bool emprestado;
     std::string nomeLeitorAtual;
     std::string emailLeitorAtual;
     std::time_t dataDevolucao;
-    std::queue<Usuario*> filaEspera;
+    std::queue<Usuario *> filaEspera;
 
-public:
+    // Interface pública: operações acessíveis aos demais componentes.
+  public:
     ItemAcervo(int cod, std::string tit);
     virtual ~ItemAcervo();
 
@@ -29,12 +36,12 @@ public:
 
     // Métodos setCodigo e setTitulo foram removidos por serem anti-padrão (IDs não devem mudar)
 
-    void adicionarNaFila(Usuario* usuario);
-    Usuario* retirarDaFila();
+    void adicionarNaFila(Usuario *usuario);
+    Usuario *retirarDaFila();
     bool temFilaEspera() const;
     void mostrarFila() const;
 
-    virtual bool emprestar(Usuario* leitor, const std::string& email);
+    virtual bool emprestar(Usuario *leitor, const std::string &email);
     virtual bool devolver();
 
     int calcularDiasRestantes() const;

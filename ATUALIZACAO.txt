@@ -1,0 +1,1 @@
+Cadastro único de usuários; novos empréstimos com prazo de 7 dias. Empréstimos existentes mantêm seus prazos. Reservas: escolha minutos, horas ou dias; dados antigos permanecem em minutos. Preserve o backup da biblioteca. O ZIP inclui a correção anterior de salvamento. Compilação Qt não verificada neste ambiente.
